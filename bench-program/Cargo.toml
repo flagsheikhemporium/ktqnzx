@@ -1,0 +1,28 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "optfix-bench-program"
+description = "Stateless Pinocchio program that runs optfix functions to measure their CU cost; never deployed"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+name = "optfix_bench_program"
+
+[features]
+# The implied-volatility profile rows of docs/PLAN-improvements.md, milestone 20 (`make
+# iv-profile`). Off in `make bench`: a reachable second caller of the solve's helpers changes
+# how LLVM inlines them, which would move the `ImpliedVol` rows by about 20 CU.
+iv-profile = ["optfix/iv-profile"]
+
+[dependencies]
+bytemuck = { workspace = true }
+optfix = { workspace = true, features = ["bench-internals"] }
+pinocchio = { workspace = true }
+
+[lints]
+workspace = true
